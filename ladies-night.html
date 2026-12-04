@@ -303,8 +303,8 @@ details.ln-acc .body strong{color:var(--ink);font-weight:600}
         <span class="ln-chip">nur <b>200 Tickets</b></span>
         <span class="ln-chip">Musik: <a href="https://www.instagram.com/rick_menaira/?hl=de" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px">DJ Rick Menaira</a></span>
       </div>
-      <a href="https://fienta.com/de/1-bannewitzer-ladies-night" class="btn">Jetzt Ticket sichern</a>
-      <p class="ln-note">Nur 200 Tickets · 14,99 € pro Person · keine Abendkasse.</p>
+      <a href="https://fienta.com/de/1-bannewitzer-ladies-night" class="btn ln-hero-cta">Jetzt Ticket sichern</a>
+      <p class="ln-note" style="color:#fff">Nur 200 Tickets · 14,99 € pro Person · keine Abendkasse.</p>
     </div>
   </section>
   <script>
@@ -511,6 +511,11 @@ details.ln-acc .body strong{color:var(--ink);font-weight:600}
   @keyframes lnBlink{0%,49%{opacity:1}50%,100%{opacity:.1}}
   @media (max-width:480px){.ln-float-cta{font-size:15px;padding:14px 24px}}
   @media (prefers-reduced-motion:reduce){.ln-float-cta,.ln-float-cta .lnDot{animation:none}}
+  .ln-hero-cta{background:#fff !important;color:var(--pink-deep,#C8286F) !important;font-weight:800;border:none;
+    box-shadow:0 16px 36px -12px rgba(0,0,0,.6);animation:lnHeroPulse 1.1s ease-in-out infinite}
+  @keyframes lnHeroPulse{0%,100%{transform:scale(1);box-shadow:0 16px 36px -14px rgba(0,0,0,.55)}
+    50%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(255,255,255,.35),0 18px 44px -8px rgba(0,0,0,.6)}}
+  @media (prefers-reduced-motion:reduce){.ln-hero-cta{animation:none}}
 </style>
 <a href="https://fienta.com/de/1-bannewitzer-ladies-night" class="ln-float-cta" aria-label="Jetzt Ticket sichern"><span class="lnDot" aria-hidden="true"></span>Jetzt Ticket sichern</a>
 
