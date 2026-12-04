@@ -13,48 +13,65 @@
     --ff:'Sora',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{background:#2a0a18;color:var(--cream);font-family:var(--ff);-webkit-font-smoothing:antialiased}
-  /* Farbebene (immer sichtbar – nie schwarz) */
-  #bgcol{position:fixed;inset:0;z-index:0;background:linear-gradient(165deg,#F03C93 0%,#E9207C 42%,#C8286F 72%,#8f1b4e 100%);transition:none}
-  #c{position:fixed;inset:0;z-index:1;display:block;width:100%;height:100%}
-  .fx{position:fixed;inset:0;z-index:2;pointer-events:none}
-  .flash{background:#fff;opacity:0}
-  .content{position:relative;z-index:3}
+  body{background:#120610;color:var(--cream);font-family:var(--ff);-webkit-font-smoothing:antialiased}
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#120610}
+  .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pink{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 56% at 50% 42%,#ff5cac 0%,#E9207C 42%,#C8286F 100%)}
+  .veil{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(76% 60% at 50% 42%,rgba(0,0,0,0) 34%,rgba(18,6,16,.5) 100%),
+               linear-gradient(180deg,rgba(18,6,16,.42) 0%,rgba(18,6,16,0) 22%,rgba(18,6,16,0) 60%,rgba(18,6,16,.66) 100%)}
+  .flash{position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0}
+  .content{position:relative;z-index:1}
   .panel{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14vh max(18px,env(safe-area-inset-left,0px))}
   .inner{width:min(720px,100%);text-align:center}
-  .logo-pre{font-size:clamp(21px,5vw,40px);font-weight:400;color:#fff;margin:0 0 2px;letter-spacing:.4px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .logo-pre{font-size:clamp(21px,5vw,40px);font-weight:400;color:#fff;margin:0 0 2px;letter-spacing:.4px;text-shadow:0 2px 16px rgba(0,0,0,.7)}
   .logo-pre strong{font-weight:800}
-  .word{font-weight:800;font-size:clamp(58px,15vw,150px);line-height:.84;letter-spacing:-3px;text-transform:uppercase;margin:0;color:#fff;text-shadow:0 10px 46px rgba(0,0,0,.5)}
-  .orga{margin:16px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#ffe1ef;line-height:1.8;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .word{font-weight:800;font-size:clamp(58px,15vw,150px);line-height:.84;letter-spacing:-3px;text-transform:uppercase;margin:0;color:#fff;text-shadow:0 10px 46px rgba(0,0,0,.6)}
+  .orga{margin:16px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#ffe1ef;line-height:1.8;text-shadow:0 2px 14px rgba(0,0,0,.75)}
   .orga strong{font-weight:600;color:#fff}
-  .label{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff;margin:0 0 18px;padding:7px 15px;border-radius:999px;background:rgba(20,4,12,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-  .head{font-weight:700;font-size:clamp(38px,7.4vw,88px);line-height:1.02;letter-spacing:-1.5px;margin:0;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.6);text-wrap:balance}
-  .sub{margin:20px auto 0;max-width:560px;font-size:clamp(16px,2.3vw,20px);font-weight:400;line-height:1.6;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.8)}
-  .meta{margin:16px 0 0;font-size:15px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+  .label{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#fff;margin:0 0 18px;padding:7px 15px;border-radius:999px;background:rgba(20,4,12,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .head{font-weight:700;font-size:clamp(38px,7.4vw,88px);line-height:1.02;letter-spacing:-1.5px;margin:0;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.75);text-wrap:balance}
+  .sub{margin:20px auto 0;max-width:560px;font-size:clamp(16px,2.3vw,20px);font-weight:400;line-height:1.6;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+  .meta{margin:16px 0 0;font-size:15px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
   .link{display:inline-block;margin-top:22px;color:#fff;font-weight:700;font-size:16px;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:3px}
   .djlink{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-  .cta{display:inline-block;margin-top:24px;background:#fff;color:var(--pink-deep);font-weight:800;font-size:17px;padding:16px 36px;border-radius:999px;text-decoration:none;box-shadow:0 20px 44px -16px rgba(0,0,0,.45)}
-  .card{background:rgba(255,255,255,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-radius:26px;padding:clamp(28px,5vw,46px);box-shadow:0 40px 80px -40px rgba(60,10,40,.55)}
+  .cta{display:inline-block;margin-top:24px;background:#fff;color:var(--pink-deep);font-weight:800;font-size:17px;padding:16px 36px;border-radius:999px;text-decoration:none;box-shadow:0 20px 44px -16px rgba(0,0,0,.5)}
+  .card{background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:26px;padding:clamp(28px,5vw,46px);box-shadow:0 40px 90px -40px rgba(20,2,14,.8)}
   .card .label{background:var(--pink);color:#fff}
   .card .head{color:var(--ink);text-shadow:none}
   .card .sub{color:#3a2b32;text-shadow:none}
   .card .big{font-size:clamp(46px,10vw,88px);font-weight:800;color:var(--pink);letter-spacing:-2px;margin:6px 0 0;line-height:1}
   .card .link{color:var(--pink-deep);border-bottom-color:rgba(200,40,111,.5)}
-  .legal{position:relative;z-index:3;background:#140710;padding:40px max(18px,env(safe-area-inset-left,0px)) calc(44px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;align-items:center}
+  .legal{position:relative;z-index:1;background:#140710;padding:40px max(18px,env(safe-area-inset-left,0px)) calc(70px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;align-items:center}
   .legal a{color:rgba(255,255,255,.82);font-size:13px;text-decoration:none;letter-spacing:.03em}
   .legal a:hover{color:#fff;text-decoration:underline}
-  .hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.95);display:flex;flex-direction:column;align-items:center;gap:6px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .hint{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.95);display:flex;flex-direction:column;align-items:center;gap:6px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
   .hint .arw{font-size:18px;animation:bob 1.6s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  .float-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;
+    display:inline-flex;align-items:center;gap:9px;background:#E9207C;color:#fff;font-weight:800;font-size:16px;
+    letter-spacing:.3px;padding:15px 30px;border-radius:999px;text-decoration:none;white-space:nowrap;
+    box-shadow:0 14px 34px -10px rgba(233,32,124,.9);animation:fcPulse 1s ease-in-out infinite}
+  .float-cta .dotb{width:9px;height:9px;border-radius:50%;background:#fff;animation:fcBlink 1s steps(1,end) infinite}
+  .float-cta:hover{animation:none;background:#C8286F}
+  @keyframes fcPulse{0%,100%{transform:translateX(-50%) scale(1);background:#E9207C;box-shadow:0 14px 34px -12px rgba(233,32,124,.6)}
+    50%{transform:translateX(-50%) scale(1.07);background:#ff3d9a;box-shadow:0 0 0 7px rgba(255,255,255,.4),0 18px 56px -4px rgba(233,32,124,1)}}
+  @keyframes fcBlink{0%,49%{opacity:1}50%,100%{opacity:.1}}
+  @media (max-width:480px){.float-cta{font-size:15px;padding:14px 24px}}
+  @media (prefers-reduced-motion:reduce){.float-cta,.float-cta .dotb,.hint .arw{animation:none}}
 </style>
 </head>
 <body>
-<div id="bgcol"></div>
-<canvas id="c"></canvas>
-<div class="fx flash" id="flash"></div>
+<div class="bg">
+  <video id="film" class="vid" src="assets/video/ladies-night-film.mp4" poster="assets/video/ladies-night-film-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="veil" id="veil"></div>
+  <div class="pink" id="pink"></div>
+  <div class="flash" id="flash"></div>
+</div>
 
 <div class="content">
-  <section class="panel" data-world="party">
+  <!-- 1 · ENTRANCE: Anflug Mühle -->
+  <section class="panel">
     <div class="inner">
       <p class="logo-pre">Die 1. <strong>Bannewitzer</strong></p>
       <h1 class="word">Ladies<br>Night</h1>
@@ -62,28 +79,32 @@
       <p class="orga">organisiert von <strong>Vicki, Aline &amp; Janine</strong><br>unterstützt von <strong>immobilien-bannewitz.de</strong></p>
     </div>
   </section>
-  <section class="panel" data-world="party">
+  <!-- 2 · ENTRANCE: Reinflug auf die Tanzfläche -->
+  <section class="panel">
     <div class="inner">
       <p class="label">Ein Abend nur für uns</p>
       <h2 class="head">Endlich mal wir.</h2>
       <p class="sub">Ein Abend nur für Bannewitzer Frauen – ohne Kinder, ohne Termine, einfach mal loslassen. Kein Alltag, keine To-dos, nur gute Laune.</p>
     </div>
   </section>
-  <section class="panel" data-world="party">
+  <!-- 3 · DISCOKUGEL -->
+  <section class="panel">
     <div class="inner">
       <p class="label">Die Nacht gehört dir</p>
       <h2 class="head">240 Minuten<br>einfach tanzen.</h2>
       <p class="sub">Tanzen, quatschen, lachen – und den Alltag aus dem Kopf schütteln. Vier Stunden, die nur dir gehören.</p>
     </div>
   </section>
-  <section class="panel" data-world="party">
+  <!-- 4 · DJ-PULT -->
+  <section class="panel">
     <div class="inner">
       <p class="label">Live dabei</p>
       <h2 class="head">Dazu: echte Live-Musik.</h2>
       <p class="sub">Mit <a class="djlink" href="https://www.instagram.com/rick_menaira/" target="_blank" rel="noopener">DJ Rick Menaira</a> am Pult steht der Floor keine Minute still – von Schlager bis Charts.</p>
     </div>
   </section>
-  <section class="panel" data-world="light">
+  <!-- 5 · DJ-PULT: Vereins-Spende -->
+  <section class="panel">
     <div class="inner"><div class="card">
       <p class="label">Mehr als eine Party</p>
       <h2 class="head">Ein Abend, der auch<br>etwas zurückgibt.</h2>
@@ -92,7 +113,8 @@
       <a class="link" href="mailto:info@immobilien-bannewitz.de?subject=Ladies%20Night%20%E2%80%93%20Verein%20anmelden">Verein anmelden →</a>
     </div></div>
   </section>
-  <section class="panel" data-world="light">
+  <!-- 6 · BAR: Flug ins Glas -> Unternehmerinnen -->
+  <section class="panel">
     <div class="inner"><div class="card">
       <p class="label">Für Unternehmerinnen aus Bannewitz</p>
       <h2 class="head">Zeig, wer du bist.</h2>
@@ -100,18 +122,20 @@
       <a class="link" href="mailto:info@immobilien-bannewitz.de?subject=Ladies%20Night%20%E2%80%93%20Unternehmerin%20unterst%C3%BCtzen">Als Unternehmerin unterstützen →</a>
     </div></div>
   </section>
-  <section class="panel" data-world="party">
+  <!-- 7 · TECHNIK: rein ins Pult -->
+  <section class="panel">
     <div class="inner">
       <p class="label">Schnell sein lohnt sich</p>
       <h2 class="head">Nur 200 Tickets.</h2>
       <p class="sub">Sind sie weg, sind sie weg – keine Abendkasse. Sei eine der 200 und hol dir deinen Platz.</p>
     </div>
   </section>
-  <section class="panel" data-world="pink">
+  <!-- 8 · PINK FINALE: Buchen -->
+  <section class="panel">
     <div class="inner">
       <h2 class="head">Schaffen wir<br>200 Ladies?</h2>
       <p class="meta">14,99 € pro Ticket · Eutschützer Mühle Bannewitz<br>🅿️ Parken oben am Sportplatz – 3 Min. Fußweg</p>
-      <a class="cta" href="/ladies-night">Sichere dir jetzt dein Ticket →</a>
+      <a class="cta" href="https://fienta.com/de/1-bannewitzer-ladies-night" target="_blank" rel="noopener">Sichere dir jetzt dein Ticket →</a>
     </div>
   </section>
 </div>
@@ -125,107 +149,38 @@
 </footer>
 
 <div class="hint" id="hint"><span>scrollen</span><span class="arw">↓</span></div>
-
-<!-- Mitlaufender, pulsierender Ticket-Button -->
-<style>
-  .float-cta{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:9;
-    display:inline-flex;align-items:center;gap:9px;background:#E9207C;color:#fff;font-weight:800;font-size:16px;
-    letter-spacing:.3px;padding:15px 30px;border-radius:999px;text-decoration:none;white-space:nowrap;
-    box-shadow:0 14px 34px -10px rgba(233,32,124,.9);animation:fcPulse 1.3s ease-in-out infinite}
-  .float-cta .dotb{width:9px;height:9px;border-radius:50%;background:#fff;animation:fcBlink 1.3s steps(1,end) infinite}
-  .float-cta:hover{background:#C8286F}
-  @keyframes fcPulse{0%,100%{transform:translateX(-50%) scale(1);box-shadow:0 14px 34px -12px rgba(233,32,124,.55)}
-    50%{transform:translateX(-50%) scale(1.06);box-shadow:0 16px 54px -6px rgba(233,32,124,1)}}
-  @keyframes fcBlink{0%,49%{opacity:1}50%,100%{opacity:.12}}
-  @media (max-width:480px){.float-cta{font-size:15px;padding:14px 24px}}
-  @media (prefers-reduced-motion:reduce){.float-cta,.float-cta .dotb{animation:none}}
-</style>
 <a href="https://fienta.com/de/1-bannewitzer-ladies-night" target="_blank" rel="noopener" class="float-cta" aria-label="Jetzt Ticket sichern"><span class="dotb" aria-hidden="true"></span>Jetzt Ticket sichern</a>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
-  if(!window.THREE){ return; }
-  var canvas=document.getElementById('c'), bgcol=document.getElementById('bgcol'), flash=document.getElementById('flash'), hint=document.getElementById('hint');
-  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var renderer;
-  try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,premultipliedAlpha:false}); }catch(e){ return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.setClearColor(0x000000,0); // transparent -> Farbebene bleibt sichtbar
-  var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(62,1,0.1,400);
-  // Hintergrund-Farbverläufe je Welt (immer leuchtend)
-  var BG={
-    party:'linear-gradient(165deg,#F03C93 0%,#E9207C 42%,#C8286F 72%,#8f1b4e 100%)',
-    light:'linear-gradient(170deg,#fff6fb 0%,#f3e2ee 55%,#ead6e8 100%)',
-    pink:'radial-gradient(60% 60% at 50% 42%,#ff6cb6 0%,#E9207C 48%,#C8286F 100%)'
-  };
-  var SP=6, N=40, TRACK=SP*N;
-  // Ringe: MeshBasic -> immer hell, keine Licht-Abhängigkeit
-  var ringMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.92});
-  var ringGeo=new THREE.TorusGeometry(5.4,0.16,10,56);
-  for(var i=0;i<N;i++){ var m=new THREE.Mesh(ringGeo,(i%2?ringMat:ringMat.clone())); if(i%2){m.material.color.set(0xffd9ec);} m.position.z=-i*SP; m.rotation.z=Math.random()*Math.PI; scene.add(m); }
-  // Tanzflächen-Grid
-  var grid=new THREE.GridHelper(TRACK,70,0xffffff,0xff7ec4); grid.position.set(0,-5,-TRACK/2); grid.material.transparent=true; grid.material.opacity=.55; scene.add(grid);
-  // Tanzende Frauen (Silhouetten) auf der Tanzfläche – man fliegt an ihnen vorbei
-  var dTex=new THREE.TextureLoader().load('assets/images/ln-layer-dancers.png');
-  var dMat=new THREE.MeshBasicMaterial({map:dTex,transparent:true,depthWrite:false,opacity:.92});
-  var dGeo=new THREE.PlaneGeometry(18,7.6);
-  [-3,-13,-24,-37,-52,-70,-92].forEach(function(z){ var d=new THREE.Mesh(dGeo,dMat); d.position.set((Math.random()-0.5)*2.4,-1.3,z); scene.add(d); });
-  // Konfetti
-  var pc=1700, pg=new THREE.BufferGeometry(), pos=new Float32Array(pc*3), col=new Float32Array(pc*3);
-  var ca=new THREE.Color(0xffe08a), cb=new THREE.Color(0xffffff), cc=new THREE.Color(0xffc2e2);
-  for(var p=0;p<pc;p++){ var a=Math.random()*Math.PI*2, r=1.3+Math.random()*4.8;
-    pos[p*3]=Math.cos(a)*r; pos[p*3+1]=-4.7+Math.random()*10.4; pos[p*3+2]=-Math.random()*TRACK;
-    var cx=Math.random()<.4?ca:(Math.random()<.5?cb:cc); col[p*3]=cx.r; col[p*3+1]=cx.g; col[p*3+2]=cx.b; }
-  pg.setAttribute('position',new THREE.BufferAttribute(pos,3)); pg.setAttribute('color',new THREE.BufferAttribute(col,3));
-  var pm=new THREE.PointsMaterial({size:.16,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false});
-  var pts=new THREE.Points(pg,pm); scene.add(pts);
-  // Discokugel
-  var discoZ=-TRACK*0.56;
-  var disco=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,1),new THREE.MeshPhongMaterial({color:0xf6dcea,emissive:0x7a3356,emissiveIntensity:1,specular:0xffffff,shininess:95,flatShading:true}));
-  disco.position.set(0,0.6,discoZ); scene.add(disco);
-  scene.add(new THREE.AmbientLight(0xffffff,1.0));
-  var pl=new THREE.PointLight(0xffffff,2.4,90); pl.position.set(4,5,discoZ+9); scene.add(pl);
-  var pl3=new THREE.PointLight(0xffd0e6,1.6,90); pl3.position.set(-4,-2,discoZ+7); scene.add(pl3);
-
+  var film=document.getElementById('film');
+  var pink=document.getElementById('pink'), flash=document.getElementById('flash'), hint=document.getElementById('hint');
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-  function smooth(x){return x<=0?0:x>=1?1:x*x*(3-2*x);}
   function spike(x,w){return Math.max(0,1-Math.abs(x)/w);}
-  var mx=0,my=0,curWorld='';
-  function resize(){ var w=window.innerWidth,h=window.innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-  window.addEventListener('resize',resize); resize();
-  if(!reduce){
-    document.addEventListener('mousemove',function(e){ mx=(e.clientX/window.innerWidth-0.5); my=(e.clientY/window.innerHeight-0.5); });
-    window.addEventListener('deviceorientation',function(e){ if(e.gamma==null)return; mx=clamp(e.gamma/40,-.6,.6); my=clamp((e.beta-45)/60,-.6,.6); });
-  }
-  var t=0;
-  function frame(){
+  // Schnitt-Stellen im Film (Anteil von 0..1): entrance|disco|dj|bar|technik
+  var CUTS=[0.2135,0.4105,0.6074,0.8043];
+  var fd=0,raf=null,wt=-1;
+  film.addEventListener('loadedmetadata',function(){ fd=film.duration||0; schedule(); });
+  film.addEventListener('canplay',function(){ var q=film.play&&film.play(); if(q&&q.then){q.then(function(){film.pause();}).catch(function(){});} });
+  function render(){
+    var vh=window.innerHeight;
     var maxS=Math.max(1,document.body.scrollHeight-window.innerHeight);
-    var prog=clamp(window.scrollY/maxS,0,1);
-    t+=0.016;
-    camera.position.z=2 - prog*TRACK;
-    camera.position.x += ((mx*2.2)-camera.position.x)*0.06;
-    camera.position.y += ((0.4 - my*1.6)-camera.position.y)*0.06;
-    camera.lookAt(0,0.3,camera.position.z-10);
-    // Welt-Zonen
-    var tL=smooth((prog-0.42)/0.06)*(1-smooth((prog-0.68)/0.06));
-    var pK=smooth((prog-0.84)/0.05);
-    var world = pK>0.5?'pink':(tL>0.5?'light':'party');
-    if(world!==curWorld){ curWorld=world; bgcol.style.background=BG[world]; }
-    // Ringe im Licht/Pink heller/zarter, Grid im Licht ausblenden
-    ringMat.opacity=0.92*(1-0.55*tL);
-    grid.material.opacity=0.55*(1-tL);
-    dMat.opacity=0.92*(1-tL);
-    pm.opacity=0.95*(1-0.5*tL);
-    flash.style.opacity=Math.max(spike(prog-0.45,0.035),spike(prog-0.67,0.035)).toFixed(3);
-    disco.rotation.y+=0.012; disco.rotation.x=0.2;
-    pts.rotation.z=t*0.02;
-    hint.style.opacity=clamp(1-window.scrollY/(window.innerHeight*0.4),0,1);
-    renderer.render(scene,camera);
-    requestAnimationFrame(frame);
+    var docp=clamp(window.scrollY/maxS,0,1);
+    // Film anhand Scroll scrubben
+    if(fd){ var tf=clamp(docp*(fd-0.06),0,fd); if(wt<0||Math.abs(tf-wt)>0.012){ wt=tf; try{film.currentTime=tf;}catch(e){} } }
+    // Pink-Finale blendet am Ende ein
+    var pinkOn=clamp((docp-0.86)/0.1,0,1);
+    pink.style.opacity=pinkOn.toFixed(3);
+    // weißer Blitz an jedem Szenen-Schnitt
+    var fl=0; for(var i=0;i<CUTS.length;i++){ fl=Math.max(fl,spike(docp-CUTS[i],0.02)); }
+    flash.style.opacity=(fl*0.85).toFixed(3);
+    hint.style.opacity=clamp(1-window.scrollY/(vh*0.4),0,1);
+    raf=null;
   }
-  requestAnimationFrame(frame);
+  function schedule(){ if(!raf) raf=requestAnimationFrame(render); }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  render();
 })();
 </script>
 </body>
