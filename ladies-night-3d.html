@@ -38,10 +38,20 @@
   .cta{display:inline-block;margin-top:24px;background:#fff;color:var(--pink-deep);font-weight:800;font-size:17px;padding:16px 36px;border-radius:999px;text-decoration:none;box-shadow:0 20px 44px -16px rgba(0,0,0,.5)}
   .card{background:rgba(255,255,255,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:26px;padding:clamp(28px,5vw,46px);box-shadow:0 40px 90px -40px rgba(20,2,14,.8)}
   .card .label{background:var(--pink);color:#fff}
-  .card .head{color:var(--ink);text-shadow:none}
+  .card .head{color:var(--ink);text-shadow:none;font-size:clamp(28px,5.2vw,46px);line-height:1.08}
   .card .sub{color:#3a2b32;text-shadow:none}
   .card .big{font-size:clamp(46px,10vw,88px);font-weight:800;color:var(--pink);letter-spacing:-2px;margin:6px 0 0;line-height:1}
   .card .link{color:var(--pink-deep);border-bottom-color:rgba(200,40,111,.5)}
+  .panel.tiles-panel{padding-left:0;padding-right:0}
+  .tiles-wrap{width:100%}
+  .tiles{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 max(7vw,18px);scrollbar-width:none}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 min(84%,440px);scroll-snap-align:center}
+  .tile .card{height:100%}
+  .tiles-hint{margin:18px 0 0;text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.95);text-shadow:0 2px 14px rgba(0,0,0,.6);display:flex;gap:10px;justify-content:center;align-items:center}
+  .tiles-hint span{animation:hintPulse 1.4s ease-in-out infinite}
+  @keyframes hintPulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.tiles-hint span{animation:none}}
   .legal{position:relative;z-index:1;background:#140710;padding:40px max(18px,env(safe-area-inset-left,0px)) calc(70px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:center;align-items:center}
   .legal a{color:rgba(255,255,255,.82);font-size:13px;text-decoration:none;letter-spacing:.03em}
   .legal a:hover{color:#fff;text-decoration:underline}
@@ -103,25 +113,27 @@
       <p class="sub">Mit <a class="djlink" href="https://www.instagram.com/rick_menaira/" target="_blank" rel="noopener">DJ Rick Menaira</a> am Pult steht der Floor keine Minute still – feinste House-Musik.</p>
     </div>
   </section>
-  <!-- 5 · DJ-PULT: Vereins-Spende -->
-  <section class="panel">
-    <div class="inner"><div class="card">
-      <p class="label">Mehr als eine Party</p>
-      <h2 class="head">Ein Abend, der auch<br>etwas zurückgibt.</h2>
-      <div class="big">1.000 €</div>
-      <p class="sub">Von jedem Ticket gehen <strong>2 €</strong> an einen Bannewitzer Verein – <strong>immobilien-bannewitz.de verdoppelt</strong> und rundet auf <strong>1.000 €</strong> auf. Welcher Verein gewinnt, entscheidet eine <strong>Verlosung live am Abend</strong>.</p>
-      <a class="link" href="mailto:info@immobilien-bannewitz.de?subject=Ladies%20Night%20%E2%80%93%20Verein%20anmelden">Verein anmelden →</a>
-      <p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#6a535c">Für Spende &amp; Verlosung gelten die <a href="/teilnahmebedingungen" style="color:var(--pink-deep);text-decoration:underline;text-underline-offset:2px;font-weight:600">Teilnahmebedingungen</a>.</p>
-    </div></div>
-  </section>
-  <!-- 6 · BAR: Flug ins Glas -> Unternehmerinnen -->
-  <section class="panel">
-    <div class="inner"><div class="card">
-      <p class="label">Für Unternehmerinnen aus Bannewitz</p>
-      <h2 class="head">Zeig, wer du bist.</h2>
-      <p class="sub">Du führst ein Geschäft in Bannewitz? Werde sichtbar und unterstütze den Abend – mittendrin statt nur dabei. Melde dich, dann finden wir die passende Bühne für dich.</p>
-      <a class="link" href="mailto:info@immobilien-bannewitz.de?subject=Ladies%20Night%20%E2%80%93%20Unternehmerin%20unterst%C3%BCtzen">Als Unternehmerin unterstützen →</a>
-    </div></div>
+  <!-- 5+6 · Zwei Kacheln nebeneinander (horizontal wischen): Verein + Unternehmerinnen -->
+  <section class="panel tiles-panel">
+    <div class="tiles-wrap">
+      <div class="tiles">
+        <div class="tile"><div class="card">
+          <p class="label">Mehr als eine Party</p>
+          <h2 class="head">Ein Abend, der auch etwas zurückgibt.</h2>
+          <div class="big">1.000 €</div>
+          <p class="sub">Von jedem Ticket gehen <strong>2 €</strong> an einen Bannewitzer Verein – <strong>immobilien-bannewitz.de verdoppelt</strong> und rundet auf <strong>1.000 €</strong> auf. Welcher Verein gewinnt, entscheidet eine <strong>Verlosung live am Abend</strong>.</p>
+          <a class="link" href="mailto:info@immobilien-bannewitz.de?subject=Ladies%20Night%20%E2%80%93%20Verein%20anmelden">Verein anmelden →</a>
+          <p style="margin:16px 0 0;font-size:13px;line-height:1.5;color:#6a535c">Für Spende &amp; Verlosung gelten die <a href="/teilnahmebedingungen" style="color:var(--pink-deep);text-decoration:underline;text-underline-offset:2px;font-weight:600">Teilnahmebedingungen</a>.</p>
+        </div></div>
+        <div class="tile"><div class="card">
+          <p class="label">Für Unternehmerinnen aus Bannewitz</p>
+          <h2 class="head">Zeig, wer du bist.</h2>
+          <p class="sub">Du führst ein Geschäft in Bannewitz? Werde sichtbar und unterstütze den Abend – mittendrin statt nur dabei. Melde dich, dann finden wir die passende Bühne für dich.</p>
+          <a class="link" href="mailto:info@immobilien-bannewitz.de?subject=Ladies%20Night%20%E2%80%93%20Unternehmerin%20unterst%C3%BCtzen">Als Unternehmerin unterstützen →</a>
+        </div></div>
+      </div>
+      <p class="tiles-hint"><span>←</span> zur Seite wischen <span>→</span></p>
+    </div>
   </section>
   <!-- 7 · TECHNIK: rein ins Pult -->
   <section class="panel">
