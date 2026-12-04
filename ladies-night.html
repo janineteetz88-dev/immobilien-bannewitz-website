@@ -498,6 +498,22 @@ details.ln-acc .body strong{color:var(--ink);font-weight:600}
   <div class="wrap footer-bottom" style="max-width:1240px; padding:0 clamp(24px,5vw,80px);">© 2026 immobilien-bannewitz.de</div>
 </footer>
 
+<!-- Mitlaufender, pulsierender Ticket-Button -->
+<style>
+  .ln-float-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:1200;
+    display:inline-flex;align-items:center;gap:9px;background:var(--pink,#E9207C);color:#fff;font-weight:800;
+    font-size:16px;letter-spacing:.3px;padding:15px 30px;border-radius:999px;text-decoration:none;white-space:nowrap;
+    box-shadow:0 14px 34px -10px rgba(233,32,124,.9);animation:lnPulse 1s ease-in-out infinite}
+  .ln-float-cta .lnDot{width:9px;height:9px;border-radius:50%;background:#fff;animation:lnBlink 1s steps(1,end) infinite}
+  .ln-float-cta:hover{animation:none;background:var(--pink-deep,#C8286F)}
+  @keyframes lnPulse{0%,100%{transform:translateX(-50%) scale(1);background:var(--pink,#E9207C);box-shadow:0 14px 34px -12px rgba(233,32,124,.6)}
+    50%{transform:translateX(-50%) scale(1.09);background:#ff3d9a;box-shadow:0 0 0 7px rgba(255,255,255,.45),0 18px 58px -4px rgba(233,32,124,1)}}
+  @keyframes lnBlink{0%,49%{opacity:1}50%,100%{opacity:.1}}
+  @media (max-width:480px){.ln-float-cta{font-size:15px;padding:14px 24px}}
+  @media (prefers-reduced-motion:reduce){.ln-float-cta,.ln-float-cta .lnDot{animation:none}}
+</style>
+<a href="https://fienta.com/de/1-bannewitzer-ladies-night" class="ln-float-cta" aria-label="Jetzt Ticket sichern"><span class="lnDot" aria-hidden="true"></span>Jetzt Ticket sichern</a>
+
 <!-- Fienta-Ticket-Embed: öffnet den Ticketkauf als Overlay -->
 <script src="https://fienta.com/embed.js"></script>
 
