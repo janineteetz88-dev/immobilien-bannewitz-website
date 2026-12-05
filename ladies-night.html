@@ -129,7 +129,7 @@
 </head>
 <body>
 <div class="bg">
-  <video id="film" class="vid" src="assets/video/ladies-night-film.mp4" poster="assets/video/ladies-night-film-poster.jpg" muted playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+  <canvas id="film" class="vid" aria-hidden="true"></canvas>
   <div class="veil" id="veil"></div>
   <div class="pink" id="pink"></div>
   <div class="flash" id="flash"></div>
@@ -222,46 +222,50 @@
 
 <script>
 (function(){
-  var film=document.getElementById('film');
+  // Scroll-gesteuerte Bildsequenz auf Canvas – funktioniert identisch auf
+  // iPhone (WebKit), Android und Desktop; kein Video-Scrubbing (das bleibt
+  // auf iOS schwarz).
+  var cv=document.getElementById('film'), ctx=cv.getContext('2d');
   var pink=document.getElementById('pink'), flash=document.getElementById('flash'), hint=document.getElementById('hint');
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function spike(x,w){return Math.max(0,1-Math.abs(x)/w);}
-  // Schnitt-Stellen im Film (Anteil von 0..1): entrance|disco|dj|bar|technik
-  var CUTS=[0.2135,0.4105,0.6074,0.8043];
-  var fd=0,raf=null,wt=-1;
-  // iOS/WebKit (inkl. Chrome auf iPhone) rendert Scroll-Scrubbing per currentTime
-  // oft nur schwarz -> dort Film als stummer Endlos-Loop abspielen.
-  var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(isIOS){
-    film.loop=true; film.setAttribute('autoplay','');
-    var tryPlay=function(){ try{ var q=film.play(); if(q&&q.then){q.catch(function(){});} }catch(e){} };
-    film.addEventListener('loadeddata',tryPlay);
-    film.addEventListener('canplay',tryPlay);
-    var kick=function(){ tryPlay(); window.removeEventListener('touchstart',kick); };
-    window.addEventListener('touchstart',kick,{passive:true});
-    tryPlay();
-  } else {
-    film.addEventListener('loadedmetadata',function(){ fd=film.duration||0; schedule(); });
-    film.addEventListener('canplay',function(){ var q=film.play&&film.play(); if(q&&q.then){q.then(function(){film.pause();}).catch(function(){});} });
+  var CUTS=[0.2135,0.4105,0.6074,0.8043];                 // Szenen-Schnitte (0..1)
+  var N=154, BASE='assets/video/ln-frames/f_', EXT='.jpg';
+  var imgs=new Array(N), loaded=new Array(N), poster=new Image();
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var docp=0, raf=null;
+  function pad(n){ n=''+n; while(n.length<3)n='0'+n; return n; }
+  function cover(img){
+    if(!img||!img.width) return;
+    var cw=cv.width, ch=cv.height, s=Math.max(cw/img.width,ch/img.height);
+    var w=img.width*s, h=img.height*s;
+    ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
   }
-  function render(){
-    var vh=window.innerHeight;
+  function pick(idx){
+    if(loaded[idx]) return imgs[idx];
+    for(var d=1;d<N;d++){ if(idx-d>=0&&loaded[idx-d])return imgs[idx-d]; if(idx+d<N&&loaded[idx+d])return imgs[idx+d]; }
+    return poster.complete?poster:null;
+  }
+  function draw(){
+    var idx=Math.round(docp*(N-1)); idx=idx<0?0:(idx>N-1?N-1:idx);
+    var img=pick(idx);
+    if(img){ ctx.clearRect(0,0,cv.width,cv.height); cover(img); }
+  }
+  function size(){ cv.width=Math.round(cv.clientWidth*dpr); cv.height=Math.round(cv.clientHeight*dpr); draw(); }
+  function onScroll(){
     var maxS=Math.max(1,document.body.scrollHeight-window.innerHeight);
-    var docp=clamp(window.scrollY/maxS,0,1);
-    // Film anhand Scroll scrubben (nicht auf iOS – dort läuft der Loop)
-    if(!isIOS&&fd){ var tf=clamp(docp*(fd-0.06),0,fd); if(wt<0||Math.abs(tf-wt)>0.012){ wt=tf; try{film.currentTime=tf;}catch(e){} } }
-    // Pink-Finale blendet am Ende ein
-    var pinkOn=clamp((docp-0.86)/0.1,0,1);
-    pink.style.opacity=pinkOn.toFixed(3);
-    // weißer Blitz an jedem Szenen-Schnitt (nur beim Scrubbing)
-    if(!isIOS){ var fl=0; for(var i=0;i<CUTS.length;i++){ fl=Math.max(fl,spike(docp-CUTS[i],0.02)); } flash.style.opacity=(fl*0.85).toFixed(3); }
-    hint.style.opacity=clamp(1-window.scrollY/(vh*0.4),0,1);
-    raf=null;
+    docp=clamp(window.scrollY/maxS,0,1);
+    pink.style.opacity=clamp((docp-0.86)/0.1,0,1).toFixed(3);
+    var fl=0; for(var i=0;i<CUTS.length;i++){ fl=Math.max(fl,spike(docp-CUTS[i],0.02)); }
+    flash.style.opacity=(fl*0.85).toFixed(3);
+    hint.style.opacity=clamp(1-window.scrollY/(window.innerHeight*0.4),0,1).toFixed(3);
+    if(!raf) raf=requestAnimationFrame(function(){ raf=null; draw(); });
   }
-  function schedule(){ if(!raf) raf=requestAnimationFrame(render); }
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  render();
+  poster.onload=draw; poster.src='assets/video/ladies-night-film-poster.jpg';
+  for(var i=0;i<N;i++){ (function(i){ var im=new Image(); im.onload=function(){ loaded[i]=true; if(Math.abs(Math.round(docp*(N-1))-i)<=1) draw(); }; im.src=BASE+pad(i+1)+EXT; imgs[i]=im; })(i); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',size,{passive:true});
+  size(); onScroll();
 })();
 </script>
 </body>
