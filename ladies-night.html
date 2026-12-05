@@ -234,6 +234,18 @@
   var imgs=new Array(N), loaded=new Array(N), poster=new Image();
   var dpr=Math.min(window.devicePixelRatio||1,2);
   var lastIdx=-1, needResize=true;
+  var panels=[].slice.call(document.querySelectorAll('.content .panel'));
+  // Jede Szene FEST an ihr Panel verankert (Film-Anteil 0..1):
+  // Muehle · Tanzflaeche · Discokugel · DJ · Bar/Unternehmerinnen · Technik · Finale
+  var ANCH=[0.04,0.19,0.33,0.51,0.70,0.88,0.985], centers=[];
+  function recalc(){ var vh=window.innerHeight; centers=panels.map(function(p){ return p.offsetTop+p.offsetHeight/2-vh/2; }); }
+  function frameFrac(y){
+    var n=centers.length;
+    if(!n||n!==ANCH.length) return clamp(y/Math.max(1,document.body.scrollHeight-window.innerHeight),0,1);
+    if(y<=centers[0]) return ANCH[0];
+    for(var k=0;k<n-1;k++){ if(y<centers[k+1]){ var t=clamp((y-centers[k])/Math.max(1,centers[k+1]-centers[k]),0,1); return ANCH[k]+(ANCH[k+1]-ANCH[k])*t; } }
+    return ANCH[n-1];
+  }
   function pad(n){ n=''+n; while(n.length<3)n='0'+n; return n; }
   function cover(img){
     if(!img||!img.width) return;
@@ -247,12 +259,11 @@
     return poster.complete?poster:null;
   }
   function tick(){
-    if(needResize){ cv.width=Math.round(cv.clientWidth*dpr); cv.height=Math.round(cv.clientHeight*dpr); needResize=false; lastIdx=-1; }
-    var maxS=Math.max(1,document.body.scrollHeight-window.innerHeight);
-    var docp=clamp(window.scrollY/maxS,0,1);
-    pink.style.opacity=clamp((docp-0.86)/0.1,0,1).toFixed(3);
-    hint.style.opacity=clamp(1-window.scrollY/(window.innerHeight*0.4),0,1).toFixed(3);
-    var idx=Math.round(docp*(N-1)); idx=idx<0?0:(idx>N-1?N-1:idx);
+    if(needResize){ cv.width=Math.round(cv.clientWidth*dpr); cv.height=Math.round(cv.clientHeight*dpr); recalc(); needResize=false; lastIdx=-1; }
+    var y=window.scrollY, ff=frameFrac(y);
+    pink.style.opacity=clamp((ff-0.90)/0.07,0,1).toFixed(3);
+    hint.style.opacity=clamp(1-y/(window.innerHeight*0.4),0,1).toFixed(3);
+    var idx=Math.round(ff*(N-1)); idx=idx<0?0:(idx>N-1?N-1:idx);
     if(idx!==lastIdx){ var img=pick(idx); if(img){ cover(img); if(loaded[idx]) lastIdx=idx; } }
     requestAnimationFrame(tick);
   }
