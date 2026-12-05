@@ -125,6 +125,11 @@
   @keyframes fcBlink{0%,49%{opacity:1}50%,100%{opacity:.1}}
   @media (max-width:480px){.float-cta{font-size:15px;padding:14px 24px}}
   @media (prefers-reduced-motion:reduce){.float-cta,.float-cta .dotb,.hint .arw{animation:none}}
+  .panel>.inner,.panel>.tiles-wrap{will-change:opacity,transform}
+  .sindex{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:20px;z-index:5;pointer-events:none;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+  .sindex .num{font-size:16px;font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+  .sindex .num .tot{font-size:12px;font-weight:500;opacity:.55;margin-left:2px}
+  .sindex .cap{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;opacity:.8}
 </style>
 </head>
 <body>
@@ -218,6 +223,7 @@
   <a href="/widerruf">Widerruf</a>
 </footer>
 
+<div class="sindex" id="sindex" aria-hidden="true"><span class="num"><span id="sidxNum">01</span><span class="tot"> / 07</span></span><span class="cap" id="sidxCap">Der Abend</span></div>
 <div class="hint" id="hint"><span>scrollen</span><span class="arw">↓</span></div>
 <a href="https://fienta.com/de/1-bannewitzer-ladies-night?ticket=739717" target="_blank" rel="noopener" class="float-cta" aria-label="Jetzt Ticket sichern"><span class="dotb" aria-hidden="true"></span>Jetzt Ticket sichern</a>
 
@@ -239,6 +245,9 @@
   // Jede Szene FEST an ihr Panel verankert (Film-Anteil 0..1):
   // Muehle · Tanzflaeche · Discokugel · DJ · Bar/Unternehmerinnen · Technik · Finale
   var ANCH=[0.04,0.19,0.33,0.51,0.70,0.88,0.985], centers=[];
+  var contentEls=panels.map(function(p){return p.firstElementChild;});
+  var LABELS=['Der Abend','Endlich mal wir','240 Minuten','Am Pult','Dabei sein','Nur 200 Tickets',"Los geht's"];
+  var sidxNum=document.getElementById('sidxNum'), sidxCap=document.getElementById('sidxCap'), lastActive=-1;
   function recalc(){ var vh=window.innerHeight; centers=panels.map(function(p){ return p.offsetTop+p.offsetHeight/2-vh/2; }); }
   function frameFrac(y){
     var n=centers.length;
@@ -262,6 +271,15 @@
   function tick(){
     if(needResize){ cv.width=Math.round(cv.clientWidth*dpr); cv.height=Math.round(cv.clientHeight*dpr); recalc(); needResize=false; lastIdx=-1; }
     var y=window.scrollY, ff=frameFrac(y);
+    // Kapitel-Choreografie: jede Station blendet beim Zentrieren sanft ein + steigt leicht
+    var vh=window.innerHeight, active=0, best=1e9;
+    for(var pi=0;pi<centers.length;pi++){
+      var dd=(y-centers[pi])/vh, rv=clamp(1-Math.abs(dd)/0.72,0,1); rv=rv*rv*(3-2*rv);
+      var el=contentEls[pi];
+      if(el){ el.style.opacity=rv.toFixed(3); el.style.transform='translateY('+(-dd*22).toFixed(1)+'px)'; }
+      var ad=Math.abs(y-centers[pi]); if(ad<best){best=ad;active=pi;}
+    }
+    if(active!==lastActive){ lastActive=active; if(sidxNum)sidxNum.textContent=('0'+(active+1)).slice(-2); if(sidxCap&&LABELS[active])sidxCap.textContent=LABELS[active]; }
     pink.style.opacity=clamp((ff-0.90)/0.07,0,1).toFixed(3);
     hint.style.opacity=clamp(1-y/(window.innerHeight*0.4),0,1).toFixed(3);
     var idx=Math.round(ff*(N-1)); idx=idx<0?0:(idx>N-1?N-1:idx);
