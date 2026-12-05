@@ -233,7 +233,7 @@
   var CUTS=[0.2135,0.4105,0.6074,0.8043];
   var N=205, BASE='assets/video/ln-frames/f_', EXT='.jpg';
   var imgs=new Array(N), loaded=new Array(N), poster=new Image();
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
+  var dpr=Math.min(window.devicePixelRatio||1,2);
   var lastIdx=-1, needResize=true;
   function pad(n){ n=''+n; while(n.length<3)n='0'+n; return n; }
   function cover(img){
