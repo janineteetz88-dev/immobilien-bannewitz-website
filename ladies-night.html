@@ -129,7 +129,7 @@
 </head>
 <body>
 <div class="bg">
-  <video id="film" class="vid" src="assets/video/ladies-night-film.mp4" poster="assets/video/ladies-night-film-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+  <video id="film" class="vid" src="assets/video/ladies-night-film.mp4" poster="assets/video/ladies-night-film-poster.jpg" muted playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
   <div class="veil" id="veil"></div>
   <div class="pink" id="pink"></div>
   <div class="flash" id="flash"></div>
@@ -229,20 +229,32 @@
   // Schnitt-Stellen im Film (Anteil von 0..1): entrance|disco|dj|bar|technik
   var CUTS=[0.2135,0.4105,0.6074,0.8043];
   var fd=0,raf=null,wt=-1;
-  film.addEventListener('loadedmetadata',function(){ fd=film.duration||0; schedule(); });
-  film.addEventListener('canplay',function(){ var q=film.play&&film.play(); if(q&&q.then){q.then(function(){film.pause();}).catch(function(){});} });
+  // iOS/WebKit (inkl. Chrome auf iPhone) rendert Scroll-Scrubbing per currentTime
+  // oft nur schwarz -> dort Film als stummer Endlos-Loop abspielen.
+  var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(isIOS){
+    film.loop=true; film.setAttribute('autoplay','');
+    var tryPlay=function(){ try{ var q=film.play(); if(q&&q.then){q.catch(function(){});} }catch(e){} };
+    film.addEventListener('loadeddata',tryPlay);
+    film.addEventListener('canplay',tryPlay);
+    var kick=function(){ tryPlay(); window.removeEventListener('touchstart',kick); };
+    window.addEventListener('touchstart',kick,{passive:true});
+    tryPlay();
+  } else {
+    film.addEventListener('loadedmetadata',function(){ fd=film.duration||0; schedule(); });
+    film.addEventListener('canplay',function(){ var q=film.play&&film.play(); if(q&&q.then){q.then(function(){film.pause();}).catch(function(){});} });
+  }
   function render(){
     var vh=window.innerHeight;
     var maxS=Math.max(1,document.body.scrollHeight-window.innerHeight);
     var docp=clamp(window.scrollY/maxS,0,1);
-    // Film anhand Scroll scrubben
-    if(fd){ var tf=clamp(docp*(fd-0.06),0,fd); if(wt<0||Math.abs(tf-wt)>0.012){ wt=tf; try{film.currentTime=tf;}catch(e){} } }
+    // Film anhand Scroll scrubben (nicht auf iOS – dort läuft der Loop)
+    if(!isIOS&&fd){ var tf=clamp(docp*(fd-0.06),0,fd); if(wt<0||Math.abs(tf-wt)>0.012){ wt=tf; try{film.currentTime=tf;}catch(e){} } }
     // Pink-Finale blendet am Ende ein
     var pinkOn=clamp((docp-0.86)/0.1,0,1);
     pink.style.opacity=pinkOn.toFixed(3);
-    // weißer Blitz an jedem Szenen-Schnitt
-    var fl=0; for(var i=0;i<CUTS.length;i++){ fl=Math.max(fl,spike(docp-CUTS[i],0.02)); }
-    flash.style.opacity=(fl*0.85).toFixed(3);
+    // weißer Blitz an jedem Szenen-Schnitt (nur beim Scrubbing)
+    if(!isIOS){ var fl=0; for(var i=0;i<CUTS.length;i++){ fl=Math.max(fl,spike(docp-CUTS[i],0.02)); } flash.style.opacity=(fl*0.85).toFixed(3); }
     hint.style.opacity=clamp(1-window.scrollY/(vh*0.4),0,1);
     raf=null;
   }
